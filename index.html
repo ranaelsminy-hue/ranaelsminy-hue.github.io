@@ -214,6 +214,9 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 .spread p{margin:0}
 .sp-kind{color:var(--ac);font-weight:600;font-size:.95rem}
 .sp-copy{display:grid;gap:14px;max-width:58ch}
+.sp-note{font-size:.88rem}
+#bangar .sp-head{align-items:start}
+.sp-g + .sp-g{margin-top:clamp(8px,1.1vw,16px)}
 .sp-sub{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;align-items:baseline;margin:clamp(36px,5vw,64px) 0 20px}
 .sp-sub h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
 .sp-g{display:grid;gap:clamp(8px,1.1vw,16px);align-items:start}
@@ -228,9 +231,8 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 .grid,.card,.card.h3,.card.h4{grid-auto-rows:auto;grid-row:auto}
 .card{aspect-ratio:5/7;width:100%}
 .card.w2{aspect-ratio:1.468}
-.card.wide{grid-column:1/-1;aspect-ratio:2.3}
-@media (max-width:980px){.card.wide{aspect-ratio:3/2}}
-@media (max-width:560px){.card.wide{aspect-ratio:1}}
+.sp-g.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:560px){.sp-g.two{grid-template-columns:minmax(0,1fr)}}
 .dlg-media.two img.full{grid-column:1/-1}
 .card .veil{background:linear-gradient(0deg,rgba(16,23,47,.97) 0%,rgba(16,23,47,.8) 22%,transparent 48%)}
 @media (max-width:560px){.card.w2{aspect-ratio:4/3}}
@@ -243,7 +245,7 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 @media (min-width:821px){.dlg{grid-template-rows:minmax(0,1fr)}}
 @media (min-width:821px){.dlg-media.two{grid-template-columns:1fr 1fr}.dlg-media.two .film{grid-column:1/-1}}
 html:has(dialog[open]){overflow:hidden}
-section{scroll-margin-top:48px}
+section,#portfolio{scroll-margin-top:48px}
 img[src$="mission.webp"]{background:#fff}
 footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
 .dlg-close{z-index:3}
@@ -286,7 +288,9 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
     </div>
   </section>
 
-  <section class="featured" id="portfolio">
+  <div id="portfolio"></div>
+
+  <section class="featured" id="zaviel">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -418,6 +422,11 @@ const CATS = [
 
 /* Ranked strongest → weakest inside each category. */
 const P = [
+  {id:"bangar", cat:"brand", spread:true, two:true, title:"Bangar Café", ar:"بنجر كافيه", field:"Brand Identity",
+   img:["bangar-1.jpg","bangar-2.jpg","bangar-3.jpg","bangar-4.jpg","bangar-5.jpg","bangar-6.jpg","bangar-7.jpg","bangar-8.jpg","bangar-9.jpg","bangar-10.jpg","bangar-11.jpg","bangar-12.jpg","bangar-13.jpg","bangar-14.jpg","bangar-15.jpg","bangar-16.jpg","bangar-17.jpg","bangar-18.jpg","bangar-19.jpg","bangar-20.jpg","bangar-21.jpg","bangar-22.jpg","bangar-23.jpg","bangar-24.jpg","bangar-25.jpg","bangar-26.jpg","bangar-27.jpg"],
+   full:[0,1,2,3,4,5,6,7,14,19,20,21,22],
+   body:["A full identity for a concept café in Jabal Al-Luweibdeh, Amman, serving coffee, desserts and light food. Beetroot (bangar in Arabic) is its signature ingredient. The challenge was to turn an unexpected ingredient into a playful, contemporary Arabic character that people remember.","In the logo, the baseline is the ground. The dot of the noon becomes two green leaves above it, and the dots of the ba and jeem become beets below it. The symbol joins the rings inside a beetroot with a cup seen from above.","Deep beet leads the palette, with pink, green and a touch of lime. The voice stays light: \u201cزهري؟ لأ، بنجر\u201d (Pink? No, beetroot.)"],
+   meta:{Deliverables:"Logo and its versions, colours, type, pattern, six-page menu with 90 items, business and loyalty cards, bag, cups, coffee pouch, opening poster, three social posts, storefront and interior concept",Typefaces:"Marhey for headings, Readex Pro for text",Note:"Concept project. The photos are AI-generated, with the identity designs added to them."}},
   {id:"zaviel", cat:"brand", hidden:true, two:true, title:"ZAVIEL", ar:"&#1586;&#1575;&#1601;&#1610;&#1575;&#1604;", field:"Social Media Campaign",
    img:["ice-1.jpg","ice-2.jpg","ice-3.jpg","ice-4.jpg","ice-5.jpg","ice-6.jpg","ice-7.jpg","zaviel-1.jpg","zaviel-2.jpg","zaviel-3.jpg","zaviel-4.jpg","zaviel-5.jpg","zaviel-6.jpg","zaviel-7.jpg","zaviel-8.jpg","zaviel-9.jpg","zaviel-10.jpg"], poster:"ad-poster.jpg",
    video:[{label:"The ad", parts:["zaviel-ad.mp4"]}],
@@ -500,13 +509,7 @@ const P = [
    img:["mission.webp"], pos:"50% 40%",
    desc:"\"The university is the root and I am the branch that's growing.\"",
    body:["A typographic poster built around one line: the university is the root, and I am the branch that's growing.","A tree silhouette and a growing branch wrap the bold condensed type, so the image and the words carry the same message."],
-   meta:{Skills:"Typography, poster design"}},
-  {id:"bangar", cat:"brand", size:"wide", two:true, pos:"50% 6%", title:"Bangar Café", ar:"بنجر كافيه", field:"Brand Identity",
-   img:["bangar-1.jpg","bangar-2.jpg","bangar-3.jpg","bangar-4.jpg","bangar-5.jpg","bangar-6.jpg","bangar-7.jpg","bangar-8.jpg","bangar-9.jpg","bangar-10.jpg","bangar-11.jpg","bangar-12.jpg","bangar-13.jpg","bangar-14.jpg","bangar-15.jpg","bangar-16.jpg","bangar-17.jpg","bangar-18.jpg","bangar-19.jpg","bangar-20.jpg","bangar-21.jpg","bangar-22.jpg","bangar-23.jpg","bangar-24.jpg","bangar-25.jpg","bangar-26.jpg","bangar-27.jpg"],
-   full:[0,1,2,3,4,5,6,7,14,19,20,21,22],
-   desc:"A beetroot café in Amman, from the ground to the cup.",
-   body:["A full identity for a concept café in Jabal Al-Luweibdeh, Amman, serving coffee, desserts and light food. Beetroot (bangar in Arabic) is its signature ingredient. The challenge was to turn an unexpected ingredient into a playful, contemporary Arabic character that people remember.","In the logo, the baseline is the ground. The dot of the noon becomes two green leaves above it, and the dots of the ba and jeem become beets below it. The symbol joins the rings inside a beetroot with a cup seen from above.","Deep beet leads the palette, with pink, green and a touch of lime. The voice stays light: \u201cزهري؟ لأ، بنجر\u201d (Pink? No, beetroot.)"],
-   meta:{Deliverables:"Logo and its versions, colours, type, pattern, six-page menu with 90 items, business and loyalty cards, bag, cups, coffee pouch, opening poster, three social posts, storefront and interior concept",Typefaces:"Marhey for headings, Readex Pro for text",Note:"Concept project. The photos are AI-generated, with the identity designs added to them."}}
+   meta:{Skills:"Typography, poster design"}}
 ];
 
 const $ = s => document.querySelector(s);
@@ -516,6 +519,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 
 /* Projects shown open, in order, before the card grid. from/n pick images out of P. */
 const SPREAD = [
+  {id:"bangar", into:true, bg:"#F7A8C0", fg:"#3D0620", ac:"#7A0D3A", skills:"Logo design, brand identity, menu design, packaging, social media design", parts:[
+    {layout:"one", from:0, n:1, w:1600, h:1067},
+    {title:"The identity", text:"One line for the ground, a symbol cut from a beetroot, and a pattern built from its rings and leaves.", layout:"two", pick:[2,3,4,6], w:1600, h:1000},
+    {title:"The menu", text:"Six pages and 90 items.", layout:"three", from:8, n:6, w:1123, h:1588},
+    {title:"Posts and opening poster", text:"Three social posts, and the poster on the street.", layout:"four", from:15, n:4},
+    {title:"In the café", text:"The interior, the pattern on the wall, and everything that leaves with the customer.", layout:"two", from:19, n:2, w:1600, h:1067},
+    {layout:"four", from:23, n:4}]},
   {id:"beblon", bg:"#EADCCB", fg:"#37261A", ac:"#7A4A1C", parts:[{layout:"four", from:0, n:4}]},
   {id:"drake", bg:"#0B0B45", fg:"#F4F5FF", ac:"#A9C4FF", parts:[{layout:"five", from:0, n:5}]},
   {id:"vora", bg:"#FFC62E", fg:"#43190F", ac:"#9A0F14", parts:[
@@ -524,14 +534,16 @@ const SPREAD = [
     {title:"Menus for the restaurant", text:"Two tall banners and a roll-up.", layout:"three", from:8, n:3, h:2824, w:1200}]},
   {id:"posters", bg:"#17110E", fg:"#F5E6CF", ac:"#F0A53A", title:"Film posters", field:"Poster series", body:["Five posters for my own short films. Each one finds its own title lettering and light. Tap a poster to watch the film."], skills:"Poster design, Arabic title lettering, composition", films:["gedo","sada","sahaba","lahza","anxiety"]}
 ];
-$("#spread").innerHTML = SPREAD.map(s => {
+const spreadHTML = s => {
   const p = P.find(x => x.id === s.id) || s;
   const shot = (q, i, w, h, film) => `<button type="button" class="shot" data-open="${q.id}" data-img="${film ? 0 : i}"${film ? "" : ' data-posts="1"'} aria-label="${film ? "Watch" : "Open"} ${esc(q.title)}${film ? "" : ", image " + (i + 1)}"><img src="img/${q.img[i]}" width="${w}" height="${h}" alt="${esc(q.title)}${film ? " poster" : ", image " + (i + 1)}" loading="lazy">${film ? '<span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Film</span>' : ""}</button>`;
   const art = s.films
     ? `<div class="sp-g five">${s.films.map(id => shot(P.find(x => x.id === id), 0, 1000, 1400, true)).join("")}</div>`
-    : s.parts.map(g => (g.title ? `<div class="sp-sub"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>` : "") + `<div class="sp-g ${g.layout}">${Array.from({length:g.n}, (_, k) => shot(p, g.from + k, g.w || 1080, g.h || 1350)).join("")}</div>`).join("");
-  return `<section class="spread" id="${s.id}" style="--bg:${s.bg};--fg:${s.fg};--ac:${s.ac}"><div class="wrap"><div class="sp-head"><div><p class="sp-kind">${esc(p.field)}</p><h2>${esc(p.title)}${p.ar ? `<span class="ar" lang="ar">${p.ar}</span>` : ""}</h2></div><div class="sp-copy">${p.body.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sp-kind">${esc(s.skills || p.meta.Skills)}</p></div></div>${art}</div></section>`;
-}).join("");
+    : s.parts.map(g => (g.title ? `<div class="sp-sub"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>` : "") + `<div class="sp-g ${g.layout}">${(g.pick || Array.from({length:g.n}, (_, k) => g.from + k)).map(k => shot(p, k, g.w || 1080, g.h || 1350)).join("")}</div>`).join("");
+  return `<section class="spread" id="${s.id}" style="--bg:${s.bg};--fg:${s.fg};--ac:${s.ac}"><div class="wrap"><div class="sp-head"><div><p class="sp-kind">${esc(p.field)}</p><h2>${esc(p.title)}${p.ar ? `<span class="ar" lang="ar">${p.ar}</span>` : ""}</h2></div><div class="sp-copy">${p.body.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sp-kind">${esc(s.skills || p.meta.Skills)}</p>${p.meta && p.meta.Note ? `<p class="sp-note">${esc(p.meta.Note)}</p>` : ""}</div></div>${art}</div></section>`;
+};
+$("#portfolio").innerHTML = SPREAD.filter(s => s.into).map(spreadHTML).join("");
+$("#spread").innerHTML = SPREAD.filter(s => !s.into).map(spreadHTML).join("");
 
 /* cards */
 const rankIn = {};

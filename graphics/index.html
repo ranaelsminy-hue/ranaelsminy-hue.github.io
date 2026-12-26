@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rana Khaled</title>
+<meta name="description" content="Rana Khaled, graphic designer and illustrator. Branding, social media campaigns, posters and illustration.">
+<meta property="og:title" content="Rana Khaled"><meta property="og:description" content="Graphic designer and illustrator"><meta property="og:type" content="website"><meta property="og:url" content="https://ranaelsminy-hue.github.io/graphics/"><meta property="og:image" content="https://ranaelsminy-hue.github.io/graphics/img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10172F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC83D' d='M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Reem+Kufi:wght@500&display=swap">
+<style>
+/* Each project sits on a colour field taken from its own artwork (--bg / --fg / --ac).
+   Artwork is never cropped: every frame keeps the ratio of the original file. */
+:root{
+  --navy:#10172F;--cream:#FFF0D9;--gold:#FFC83D;
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --arabic:"Reem Kufi","Segoe UI",Tahoma,sans-serif;
+  --gut-l:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));
+  --gut-r:max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px));
+  --gap:clamp(8px,1.1vw,16px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--navy);-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--navy);color:var(--cream);font:400 17px/1.6 var(--body);overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+ul{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1440px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.ar{font-family:var(--arabic);font-weight:500}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,23,47,.94);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-family:var(--display);font-size:1.2rem;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex}
+.nav li a{display:block;padding:11px clamp(8px,1.4vw,18px);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav li a:hover{color:var(--gold)}
+
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%;aspect-ratio:1672/941;max-height:calc(100vh - 60px);object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,rgba(16,23,47,.6) 64%,rgba(16,23,47,.92))}
+.hero-copy{position:absolute;z-index:1;top:50%;transform:translateY(-50%);right:var(--gut-r);width:min(42%,560px);display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(3rem,7.4vw,7rem);line-height:.94}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{font-size:clamp(1rem,1.4vw,1.25rem);max-width:34ch}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none;padding:13px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:var(--cream)}
+
+.index{padding-block:clamp(48px,7vw,96px)}
+.index h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:24px}
+.index ul{columns:2;column-gap:clamp(24px,5vw,80px)}
+.index li{break-inside:avoid}
+.index a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,240,217,.2);text-decoration:none}
+.index a b{font:400 clamp(1.15rem,1.9vw,1.6rem)/1.2 var(--display)}
+.index a span{color:#c9c2d6;font-size:.92rem;text-align:right}
+.index a:hover b{color:var(--gold)}
+
+.project{background:var(--bg);color:var(--fg);padding-block:clamp(56px,8vw,120px);scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+.head{display:grid;grid-template-columns:1.15fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.project h2{font-size:clamp(2.4rem,6vw,5.2rem)}
+.project h2 .ar{display:block;font-size:.5em;margin-top:.25em;color:var(--ac)}
+.kind{font-weight:600;color:var(--ac);margin-bottom:8px}
+.copy{display:grid;gap:14px;max-width:58ch}
+.skills{font-size:.95rem;font-weight:500;color:var(--ac)}
+.series{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;align-items:baseline;margin:clamp(40px,5vw,72px) 0 20px}
+.series h3{font-size:clamp(1.5rem,2.6vw,2.3rem)}
+.series p{max-width:60ch}
+
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:4px}
+.shot img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.shot:hover img{transform:scale(1.025)}}
+.g{display:grid;gap:var(--gap);align-items:start}
+.g.five{grid-template-columns:repeat(5,1fr)}
+.g.lead{grid-template-columns:repeat(5,1fr)}
+.g.lead .shot:first-child{grid-column:span 2;grid-row:span 2}
+.g.four{grid-template-columns:repeat(4,1fr)}
+.g.two{grid-template-columns:repeat(2,1fr)}
+.g.docs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--gap)}
+.g.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.solo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.solo.flip>.side{order:-1}
+.side{position:sticky;top:110px;display:grid;gap:20px}
+.side h2{font-size:clamp(2.2rem,4.8vw,4.2rem)}
+
+.film{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.film video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:4px}
+.film h3{font-size:clamp(1.5rem,2.6vw,2.3rem);margin-bottom:10px}
+
+.about{padding-block:clamp(64px,9vw,130px)}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}
+.about h2{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:20px}
+.about p+p{margin-top:14px}
+.about p{max-width:56ch}
+.facts{display:grid;gap:26px;align-content:start}
+.facts h3{font-size:1.25rem;color:var(--gold);margin-bottom:8px}
+.xp li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:9px 0;border-bottom:1px solid rgba(255,240,217,.18)}
+.xp span{color:#c9c2d6;font-size:.92rem;white-space:nowrap}
+
+.contact{position:relative;text-align:center;padding-block:clamp(72px,11vw,150px);background:linear-gradient(rgba(16,23,47,.78),rgba(16,23,47,.78)),url(img/cosmic.jpg) center/cover;scroll-margin-top:60px}
+.contact h2{font-size:clamp(2.6rem,7.4vw,6rem);margin-bottom:22px}
+.mail{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:22px}
+.mail a{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:600}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+.links a{display:block;padding:10px;font-weight:600}
+.links a:hover,.mail a:not(.btn):hover{color:var(--gold)}
+footer{padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.9rem;color:#c9c2d6}
+
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#0a0d18;color:var(--cream)}
+.lb{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+.lb-stage{min-height:0;overflow:auto;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:0 12px;overscroll-behavior:contain}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.lb-stage.zoom{display:block}
+.lb-stage.zoom img{max-height:none;max-width:none;width:max(min(1200px,100%),900px);margin-inline:auto;cursor:zoom-out}
+.lb button{min-width:48px;height:46px;padding:0 16px;border:1px solid rgba(255,240,217,.35);border-radius:999px;background:none;cursor:pointer;font-weight:600}
+.lb button:hover{border-color:var(--gold);color:var(--gold)}
+.lb-nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#lbCount{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+
+@media (max-width:820px){
+  .hero img{max-height:none}
+  .hero::after{background:linear-gradient(0deg,var(--navy),transparent 30%);bottom:auto;height:56.4vw}
+  .hero-copy{position:relative;top:auto;right:auto;transform:none;width:auto;padding:4px var(--gut-r) 8px var(--gut-l);gap:14px}
+  .hero h1{font-size:clamp(3.2rem,17vw,5.4rem)}
+  .index ul{columns:1}
+  .head,.series,.solo,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .solo.flip>.side{order:0}
+  .side{position:static;order:-1}
+  .solo>.side{order:-1}
+  .g.five,.g.four{grid-template-columns:repeat(2,1fr)}
+  .g.five.odd .shot:first-child{grid-column:span 2}
+  .g.lead{grid-template-columns:repeat(2,1fr)}
+  .g.docs,.g.two{grid-template-columns:minmax(0,1fr)}
+  .film{grid-template-columns:minmax(0,1fr)}
+  .film video{max-width:360px;margin-inline:auto}
+  .film div{order:-1}
+}
+@media (max-width:350px){.brand{font-size:1.05rem}.nav li a{padding-inline:6px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Rana Khaled</a>
+  <nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</div></header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/rana.webp" width="1672" height="941" alt="Illustrated portrait of Rana in a white hijab and navy dress, smiling over her shoulder against painted stars and planets">
+    <div class="hero-copy">
+      <h1>Rana <span>Khaled</span></h1>
+      <p>Graphic designer and illustrator. Branding, social media campaigns, posters and illustration.</p>
+      <a class="btn" href="#work">See the work</a>
+    </div>
+  </section>
+
+  <section class="index" id="work" style="scroll-margin-top:60px"><div class="wrap"><h2>Selected work</h2><ul id="index"></ul></div></section>
+
+  <div id="projects"></div>
+
+  <section class="about" id="about" style="scroll-margin-top:40px"><div class="wrap">
+    <div>
+      <h2>Design starts with the small details</h2>
+      <p>I'm a designer who believes design begins with observing the small details in the world around us and transforming them into unique visual experiences.</p>
+      <p>My passion lies in connecting visual identity with storytelling. I study Digital Media at the Faculty of Art &amp; Design, Egypt-Japan University of Science and Technology, and I keep experimenting with new tools across branding, illustration and social media design.</p>
+    </div>
+    <div class="facts">
+      <div><h3>Tools</h3><p>Photoshop, Illustrator, Figma, After Effects, Premiere Pro</p></div>
+      <div><h3>Experience</h3><ul class="xp">
+        <li>Trainee Graphic Designer, Ryse Advertising Studio<span>Feb – May 2026</span></li>
+        <li>Public Relations &amp; Marketing Office trainee, E-JUST<span>Jun – Sep 2025</span></li>
+        <li>Motion Graphics course, ITI<span>Aug – Sep 2025</span></li>
+        <li>Workshop on the new university city dormitory designs, E-JUST<span>Apr – May 2025</span></li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <section class="contact" id="contact"><div class="wrap">
+    <h2>Let's Work Together</h2>
+    <div class="mail"><a href="mailto:ranaelsminy@gmail.com" id="email">ranaelsminy@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+    <div class="links">
+      <a href="https://www.behance.net/gallery/224225071/My-first-project-as-a-graphic-designer" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/ranak_hhaled" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/rana-khaled-685395319/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div></section>
+</main>
+<footer>© 2026 Rana Khaled, Alexandria, Egypt</footer>
+
+<dialog id="lb" aria-label="Artwork viewer"><div class="lb">
+  <div class="lb-bar"><span id="lbCap"></span><button type="button" id="lbClose">Close</button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-nav"><button type="button" id="lbPrev" aria-label="Previous image">←</button><span id="lbCount" aria-live="polite"></span><button type="button" id="lbNext" aria-label="Next image">→</button></div>
+</div></dialog>
+
+<script>
+/* Projects, strongest first. Each image is [file, width, height, description]. */
+const post = (f, d) => [f, 1080, 1350, d];
+const P = [
+ {id:"zaviel", title:"ZAVIEL", ar:"زافيال", kind:"Social media campaign", bg:"#0D0F12", fg:"#EFE6D2", ac:"#E79A4B",
+  body:["Seventeen posts for ZAVIEL perfumes, in two series: a launch for the ice man scent, and ten posts for the rest of the collection.","Every post carries a single idea and very few words, so the bottle and the name are read in one glance."],
+  skills:"Art direction, social media design, Arabic and Latin typography",
+  parts:[
+   {title:"ice man", text:"A cold world with one warm light. Ice, water and a diagonal amber beam build the character of the scent: أعصاب تلج, nerves of ice.", layout:"lead", img:[
+     post("ice-1.jpg","ZAVIEL ice man bottle in front of a diagonal amber beam"),post("ice-2.jpg","Bottle behind frosted ice with the line أعصاب تلج"),post("ice-3.jpg","Close-up of the glass beside the list of scent notes"),post("ice-4.jpg","Bottle in a splash of water and ice"),post("ice-5.jpg","Man walking down a tunnel. For the game. For the gym. For you."),post("ice-6.jpg","Hand spraying the perfume with the line اختار عطرك واترك بصمتك"),post("ice-7.jpg","Bottle on wet stone with اطلب الآن")]},
+   {title:"The collection", text:"Each name becomes the picture: a glow for black aura, a moon for ليل, a long shadow for أثر, a waterline for موج, and the bottle itself as the letter i in vibe.", layout:"five", img:[
+     post("zav-1.jpg","The ZAVIEL collection"),post("zav-2.jpg","black aura, a bottle outlined by glowing light"),post("zav-3.jpg","ليل, the cap lit like a crescent moon"),post("zav-4.jpg","أثر, the name cast as the bottle's shadow"),post("zav-5.jpg","تاج, the bottle at the top of a staircase"),post("zav-6.jpg","موج, the bottle and the name half under water"),post("zav-7.jpg","قيّم, the bottle in a glass display case"),post("zav-8.jpg","vibe, the bottle standing in for the letter i"),post("zav-9.jpg","bianco dolce, the bottle on lettered sugar cubes"),post("zav-10.jpg","biqode elixir, a moustache behind the bottle")]}],
+  film:{src:"zaviel-ad.mp4", poster:"ad-poster.jpg", title:"The ad", text:"A short vertical ad for ice man, in the same light and colour as the posts."}},
+
+ {id:"beblon", title:"Beblon", ar:"خزائن بيبلون", kind:"Social media campaign", bg:"#EADCCB", fg:"#37261A", ac:"#7A4A1C",
+  body:["Arabic posts for a Saudi wardrobe brand, including a Ramadan offer. Warm wood, a thin gold rule and short Gulf-dialect lines keep the feed calm and premium."],
+  skills:"Social media design, Arabic typography", layout:"four",
+  img:[post("beblon-1.jpg","Beblon post: a wardrobe is part of your room's elegance"),post("beblon-2.jpg","Beblon post: every piece has its place"),post("beblon-3.jpg","Beblon post: the first thing you see every day"),post("beblon-4.jpg","Beblon post: everything has its place")]},
+
+ {id:"drake", title:"Drake Estate", kind:"Real estate campaign", bg:"#0B0B45", fg:"#F4F5FF", ac:"#A9C4FF",
+  body:["Arabic ads for two coastal developments, D.O.S.E at Sahel by Akam Alrajhi and Modon Ras El Hekma. One navy band carries the offer across every render, so the series reads as a single campaign."],
+  skills:"Social media design, Arabic typography, campaign layout", layout:"five odd",
+  img:[post("drake-1.webp","D.O.S.E Sahel ad with a villa and pool"),post("drake-2.webp","D.O.S.E Sahel ad with townhouses"),post("drake-3.webp","D.O.S.E Sahel ad with a palm tree and villa"),post("drake-4.webp","D.O.S.E Sahel ad with waterfront apartments"),post("modon.webp","Modon Ras El Hekma ad")]},
+
+ {id:"rissala", title:"Rissala", ar:"رسالة", kind:"Brand identity", bg:"#F1E2CB", fg:"#1B2A40", ac:"#87472F",
+  body:["The identity of a climate-adaptive smart city, inspired by the desert dove.","The bird's wing grows into circuit lines, joining nature and technology in one mark. Six colours come from the desert, and the same language carries into the illustrated scenes."],
+  skills:"Logo design, colour system, 2D illustration, storyboard", layout:"docs",
+  img:[["rissala-brand.jpg",1214,1700,"Rissala brand board with logo, palette and variations"],["rissala-story.jpg",1214,1700,"Rissala script, storyboard and illustrated scenes"]]},
+
+ {id:"heritage", title:"Egyptian Heritage", kind:"Illustrated infographic", bg:"#3B2C23", fg:"#FBE9C8", ac:"#F6CE78", solo:true,
+  body:["An isometric map that connects three landmarks: Qaitbay Citadel in Alexandria, Beit El-Suhaymi and the Gayer Anderson house in Cairo.","Each one gets its date, location, purpose and architectural features, framed by an Islamic geometric pattern."],
+  skills:"Isometric illustration, information design, layout", img:[["heritage.jpg",1214,1700,"Isometric infographic of three Egyptian heritage landmarks"]]},
+
+ {id:"ohana", title:"OHANA", kind:"Brand identity", bg:"#D9ECE6", fg:"#0C3B3A", ac:"#00696A",
+  body:["A family brand built on one thought: people move through life in their own orbit, and always return to their roots.","The flower mark combines a hibiscus with a family figure, then extends into a palette, a pattern, three posters and printed pieces."],
+  skills:"Logo design, colour palette, posters, mockups", layout:"docs",
+  img:[["ohana-identity.jpg",607,832,"OHANA logo, concept and variations"],["ohana-board.jpg",604,835,"OHANA posters and mockups"]],
+  more:{layout:"three", img:[["ohana-p1.jpg",593,831,"Poster: Family means always included"],["ohana-p2.jpg",599,835,"Poster: Together"],["ohana-p3.jpg",594,831,"Poster: With every smile we build a better future"]]}},
+
+ {id:"character", title:"Desert Warrior", kind:"Character design", bg:"#F3DFBB", fg:"#2A2018", ac:"#6A4A12", solo:true, flip:true,
+  body:["Two rival banana warriors, taken from pencil studies to finished characters and the world they fight over.","The sheet covers turnarounds, action poses, facial expressions, environments and a painted storyboard."],
+  skills:"Character design, expression sheets, environment design, storyboard", img:[["character.jpg",1200,2400,"Character design sheet with poses, expressions, environments and storyboard"]]},
+
+ {id:"wust", title:"Wust El Balad", ar:"وسط البلد", kind:"Illustrated collage poster", bg:"#8B2A2A", fg:"#FFF0D9", ac:"#FFD0A0", solo:true,
+  body:["A day in downtown Cairo told in comic panels: staircases, cafés, a gallery wall and the Cairo Tower around an illustrated self-portrait.","Hand-drawn white lines loop through the panels and tie the day together."],
+  skills:"Illustration, photo collage, layout", img:[["wust.webp",994,1419,"Comic-panel collage poster of downtown Cairo"]]},
+
+ {id:"posters", title:"Film posters", kind:"Poster series", bg:"#17110E", fg:"#F5E6CF", ac:"#F0A53A",
+  body:["Five posters for my own short films. Each one finds its own title lettering and light, from a clay mummy to a fisherman at sunset."],
+  skills:"Poster design, Arabic title lettering, composition", layout:"five odd",
+  img:[["gedo.jpg",1000,1400,"Poster for Gedo Sahi, جدو صحى"],["sada.jpg",1000,1400,"Poster for Sea Echo, صدى البحر"],["sahaba.jpg",1000,1400,"Poster for Sahaba, سحابة"],["lahza.jpg",1000,1400,"Poster for A Moment from the Past, لحظة من الماضي"],["anxiety.jpg",1000,1400,"Poster for Anxiety"]]},
+
+ {id:"car", title:"Crazy Car", kind:"Website design", bg:"#DBE3F4", fg:"#1C2A5E", ac:"#2B438F",
+  body:["The website of a service that brings car care to the customer, with a three-step booking: choose a service, select a time, confirm and pay."],
+  skills:"UI design, booking flow, Figma", layout:"two",
+  img:[["car-1.jpg",1600,899,"Crazy Car home page"],["car-2.jpg",1600,899,"Crazy Car booking page"]]},
+
+ {id:"mission", title:"The University Is the Root", kind:"Typographic poster", bg:"#FFFFFF", fg:"#161616", ac:"#3B7A2A", solo:true, flip:true,
+  body:["\"The university is the root and I am the branch that's growing.\" A tree and a growing branch wrap the type, so picture and words say the same thing."],
+  skills:"Typography, poster design", img:[["mission.webp",1320,2000,"Typographic poster with a green tree and branch"]]}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const flat = [];
+const shots = (p, list) => list.map(([f,w,h,d]) => {
+  const i = flat.push({p:p.id, title:p.title, f, d}) - 1;
+  return `<button type="button" class="shot" data-i="${i}" aria-label="Enlarge: ${esc(d)}"><img src="img/${f}" width="${w}" height="${h}" alt="${esc(d)}" loading="lazy" decoding="async"></button>`;
+}).join("");
+const grid = (p, layout, list) => `<div class="g ${layout}">${shots(p, list)}</div>`;
+const h2 = p => `<div><p class="kind">${esc(p.kind)}</p><h2>${esc(p.title)}${p.ar ? `<span class="ar" lang="ar">${p.ar}</span>` : ""}</h2></div>`;
+const copy = p => `<div class="copy">${p.body.map(t => `<p>${esc(t)}</p>`).join("")}<p class="skills">${esc(p.skills)}</p></div>`;
+
+$("#index").innerHTML = P.map(p => `<li><a href="#${p.id}"><b>${esc(p.title)}</b><span>${esc(p.kind)}</span></a></li>`).join("");
+$("#projects").innerHTML = P.map(p => {
+  let html;
+  if (p.solo) html = `<div class="solo${p.flip ? " flip" : ""}">${shots(p, p.img)}<div class="side">${h2(p)}${copy(p)}</div></div>`;
+  else {
+    html = `<div class="head">${h2(p)}${copy(p)}</div>`;
+    if (p.img) html += grid(p, p.layout, p.img);
+    if (p.more) html += grid(p, p.more.layout, p.more.img);
+    (p.parts || []).forEach(s => html += `<div class="series"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>${grid(p, s.layout, s.img)}`);
+    if (p.film) html += `<div class="film"><video src="vid/${p.film.src}" poster="img/${p.film.poster}" controls playsinline preload="metadata"></video><div><h3>${esc(p.film.title)}</h3><p>${esc(p.film.text)}</p></div></div>`;
+  }
+  return `<section class="project" id="${p.id}" style="--bg:${p.bg};--fg:${p.fg};--ac:${p.ac}"><div class="wrap">${html}</div></section>`;
+}).join("");
+
+/* viewer: moves inside the same project; tap the image to zoom */
+const lb = $("#lb"), stage = $("#lbStage"), big = $("#lbImg");
+let set = [], at = 0;
+function show(n){
+  at = (n + set.length) % set.length; const s = set[at];
+  stage.classList.remove("zoom"); stage.scrollTop = 0;
+  big.src = "img/" + s.f; big.alt = s.d;
+  $("#lbCap").textContent = s.title; $("#lbCount").textContent = `${at + 1} / ${set.length}`;
+  $("#lbPrev").hidden = $("#lbNext").hidden = set.length < 2;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".shot"); if (!b) return;
+  const s = flat[+b.dataset.i]; set = flat.filter(x => x.p === s.p); show(set.indexOf(s)); lb.showModal();
+});
+$("#lbPrev").onclick = () => show(at - 1);
+$("#lbNext").onclick = () => show(at + 1);
+$("#lbClose").onclick = () => lb.close();
+big.onclick = () => stage.classList.toggle("zoom");
+lb.addEventListener("keydown", e => { if (set.length > 1 && e.key === "ArrowLeft") show(at - 1); if (set.length > 1 && e.key === "ArrowRight") show(at + 1); });
+let x0 = null, y0 = 0;
+stage.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, {passive:true});
+stage.addEventListener("touchend", e => {
+  if (x0 === null || set.length < 2 || stage.classList.contains("zoom")) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+});
+
+$("#copy").onclick = async () => {
+  const b = $("#copy");
+  try { await navigator.clipboard.writeText($("#email").textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Couldn't copy"; }
+  setTimeout(() => b.textContent = "Copy email", 2000);
+};
+</script>
+</body>
+</html>

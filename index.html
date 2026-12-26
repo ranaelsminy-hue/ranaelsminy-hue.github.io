@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Rana Khaled, Graphic Designer. Illustrator, Photoshop, Figma, After Effects, Premiere Pro."><style>body{margin:0}img,video{max-width:100%;height:auto}[hidden]{display:none!important}</style>
-<title>Rana Khaled Universe</title>
+<title>Rana Khaled</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,6 +207,24 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 @keyframes rise{from{transform:translateY(14px);opacity:.001}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* phone + laptop refinements */
+.spread{background:var(--bg);color:var(--fg)}
+.sp-head{display:grid;grid-template-columns:1.15fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.spread h2{font-size:clamp(2.4rem,6vw,4.8rem)}
+.spread h2 .ar{display:block;font-size:.5em;margin-top:.25em;color:var(--ac)}
+.spread p{margin:0}
+.sp-kind{color:var(--ac);font-weight:600;font-size:.95rem}
+.sp-copy{display:grid;gap:14px;max-width:58ch}
+.sp-sub{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;align-items:baseline;margin:clamp(36px,5vw,64px) 0 20px}
+.sp-sub h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.sp-g{display:grid;gap:clamp(8px,1.1vw,16px);align-items:start}
+.sp-g.four{grid-template-columns:repeat(4,1fr)}
+.sp-g.five{grid-template-columns:repeat(5,1fr)}
+.sp-g.three{grid-template-columns:repeat(3,1fr)}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden;border-radius:4px}
+.shot img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.shot:hover img{transform:scale(1.025)}}
+.shot .play{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:6px;font:700 .72rem var(--body);background:var(--gold);color:var(--navy);padding:4px 10px 4px 8px;border-radius:999px}
+@media (max-width:820px){.sp-head,.sp-sub{grid-template-columns:minmax(0,1fr)}.sp-g.four,.sp-g.five{grid-template-columns:repeat(2,1fr)}.sp-g.five .shot:first-child{grid-column:span 2}}
 .grid,.card,.card.h3,.card.h4{grid-auto-rows:auto;grid-row:auto}
 .card{aspect-ratio:5/7;width:100%}
 .card.w2{aspect-ratio:1.468}
@@ -218,6 +236,7 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 .feat-media.posts img{aspect-ratio:4/5;height:auto;object-fit:cover}
 .feat-media.posts .big{grid-column:span 2;grid-row:span 2}
 .feat-media.posts .big img{aspect-ratio:4/5}
+@media (min-width:821px){.dlg{grid-template-rows:minmax(0,1fr)}}
 @media (min-width:821px){.dlg-media.two{grid-template-columns:1fr 1fr}.dlg-media.two .film{grid-column:1/-1}}
 html:has(dialog[open]){overflow:hidden}
 section{scroll-margin-top:48px}
@@ -251,19 +270,19 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
     </div>
     <div class="hero-copy">
       <div class="inner reveal">
-        <span class="hand">hello, universe</span>
+        <span class="hand">hello, I'm</span>
         <h1>Rana <span>Khaled</span></h1>
         <p class="tagline" style="margin:0">Graphic Designer</p>
         <ul class="skillset" aria-label="Skills"><li>Illustrator</li><li>Photoshop</li><li>Figma</li><li>After Effects</li><li>Premiere Pro</li></ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn" href="#featured">Explore My Portfolio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+          <a class="btn" href="#portfolio">Explore My Portfolio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
           <a class="btn ghost" href="#contact">Say hello</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="featured" id="featured">
+  <section class="featured" id="portfolio">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -298,12 +317,14 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
     </div>
   </section>
 
-  <section id="portfolio">
+  <div id="spread"></div>
+
+  <section id="more">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">Portfolio</div>
-          <h2>Every project has its own orbit</h2>
+          <div class="eyebrow">Brands, illustration and more</div>
+          <h2>More work</h2>
         </div>
         <p>Tap a card to open the full project.</p>
       </div>
@@ -355,7 +376,7 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Rana Khaled · Alexandria, Egypt</span><a href="#home">Back to the stars ↑</a></div>
+  <div class="wrap"><span>© 2026 Rana Khaled · Alexandria, Egypt</span><a href="#home">Back to top ↑</a></div>
 </footer>
 
 <button class="top hide" id="toTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
@@ -398,41 +419,45 @@ const P = [
    video:[{label:"The ad", parts:["zaviel-ad.mp4"]}],
    body:["Seventeen posts for ZAVIEL perfumes, in two series: a launch for the ice man scent, and ten posts for the rest of the collection.","Every post carries a single idea and very few words, so the bottle and the name are read in one glance."],
    meta:{Skills:"Art direction, social media design, Arabic and Latin typography"}},
-  {id:"beblon", two:true, cat:"brand", size:"h3", title:"Beblon Wardrobes", ar:"خزائن بيبلون", field:"Social Media Campaign",
+  {id:"beblon", spread:true, two:true, cat:"brand", size:"h3", title:"Beblon Wardrobes", ar:"خزائن بيبلون", field:"Social Media Campaign",
    img:["beblon-1.jpg","beblon-2.jpg","beblon-3.jpg","beblon-4.jpg"],
    desc:"Arabic social campaign for a Saudi wardrobe brand.",
    body:["A series of Arabic social media posts for Beblon wardrobes in Al Mubarraz, Saudi Arabia, including a Ramadan 40% offer.","Warm wood tones, a gold rule under each headline and short Gulf-dialect lines such as \"كل شيء له مكان\" (everything has its place) keep the feed calm and premium."],
    meta:{Type:"Work placement project",Skills:"Social media design, Arabic typography, art direction"}},
-  {id:"drake", two:true, cat:"brand", size:"h3", title:"Drake Estate", field:"Real Estate Social Campaign",
+  {id:"drake", spread:true, two:true, cat:"brand", size:"h3", title:"Drake Estate", field:"Real Estate Social Campaign",
    img:["drake-1.webp","drake-2.webp","drake-3.webp","drake-4.webp","modon.webp"],
    desc:"Arabic social ads for D.O.S.E Sahel and Modon Ras El Hekma.",
    body:["Social media ads for Drake Estate promoting two coastal developments: D.O.S.E of Happiness at Sahel and Modon Ras El Hekma.","A consistent navy band carries the offer (launch prices, down payment, instalment years) across every render, so the series reads as one campaign."],
    meta:{Type:"Work placement project",Skills:"Social media design, Arabic typography, campaign layout"}},
-  {id:"gedo", cat:"motion", size:"h3", title:"Gedo Sahi!", ar:"جدو صحى!", field:"Clay Stop Motion",
+  {id:"vora", two:true, spread:true, cat:"brand", title:"VORA", ar:"فورا", field:"Fast Food Campaign",
+   img:["vora-1.jpg","vora-2.jpg","vora-3.jpg","vora-4.jpg","vora-5.jpg","vora-6.jpg","vora-7.jpg","vora-8.jpg","vora-lunch.jpg","vora-desserts.jpg","vora-rollup.jpg"],
+   body:["Social posts and printed menus for a fast food brand. Every post opens with a short question in Egyptian Arabic, then lets the food answer it.","The same red, yellow and checkered strip run from the feed to the restaurant wall."],
+   meta:{Skills:"Social media design, Arabic typography, menu and large-format print design"}},
+  {id:"gedo", spread:true, cat:"motion", size:"h3", title:"Gedo Sahi!", ar:"جدو صحى!", field:"Clay Stop Motion",
    img:["gedo.jpg"], video:[{label:"The film", parts:["gedo.mp4"]}],
    desc:"When the museum worker enters, the mummy awakens.",
    body:["A short comedy made in claymation, created as an exercise in the principles of animation."],
    logline:"When the museum worker enters, the mummy awakens and an adventure begins between them.",
    meta:{Skills:"Clay modelling, stop-motion animation, set lighting",Course:"Media Design Studio 2"}},
-  {id:"sada", cat:"exp", size:"h3", title:"Sea Echo", ar:"صدى البحر", field:"Participatory Documentary", pos:"50% 55%",
+  {id:"sada", spread:true, cat:"exp", size:"h3", title:"Sea Echo", ar:"صدى البحر", field:"Participatory Documentary", pos:"50% 55%",
    img:["sada.jpg"], video:[{label:"The documentary", parts:["sada-1.mp4","sada-2.mp4","sada-3.mp4","sada-4.mp4","sada-5.mp4"], ig:"https://www.instagram.com/reel/Dc0mlw5txN_/"}],
    desc:"A Bahari fisherman's lifelong love for the sea.",
    body:["Participatory documentary is an approach where the subjects co-create and share control over their own stories, replacing traditional interviews with authentic community voices."],
    logline:"Sea Echo follows the daily adventures of a Bahari fisherman as he braves the open waters, driven by his deep, lifelong love for the sea.",
    meta:{Skills:"Documentary filmmaking, cinematography, editing",Course:"Media Design Studio 2"}},
-  {id:"sahaba", cat:"motion", size:"h3", title:"Sahaba", ar:"سحابة", field:"2D Animation + Live Action",
+  {id:"sahaba", spread:true, cat:"motion", size:"h3", title:"Sahaba", ar:"سحابة", field:"2D Animation + Live Action",
    img:["sahaba.jpg"], video:[{label:"The film", parts:["sahaba-1.mp4","sahaba-2.mp4"]}],
    desc:"A hand-drawn cloud steps into real footage.",
    body:["A creative project that blends real-world footage with hand-drawn 2D animation in the same space. The animated cloud breaks the laws of physics while staying grounded in a live-action world."],
    logline:"A frustrated person who doesn't want to face life waits for the happy cloud to appear and help them step into the light.",
    meta:{Skills:"2D animation, compositing, filming",Course:"Media Design Studio 2"}},
-  {id:"lahza", cat:"motion", size:"h3", title:"A Moment from the Past", ar:"لحظة من الماضي", field:"Pixilation",
+  {id:"lahza", spread:true, cat:"motion", size:"h3", title:"A Moment from the Past", ar:"لحظة من الماضي", field:"Pixilation",
    img:["lahza.jpg"], video:[{label:"The film", parts:["lahza.mp4"]}],
    desc:"A childhood doll brings back the energy to keep going.",
    body:["Pixilation is a stop-motion technique where live actors are shot frame by frame as if they were puppets, moving slightly between each photo."],
    logline:"A grown girl, burdened with the world's responsibilities, runs out of energy until her doll appears and brings back childhood memories that fill her with happiness.",
    meta:{Skills:"Pixilation, stop motion, directing",Course:"Media Design Studio 2"}},
-  {id:"anxiety", cat:"exp", size:"h3", title:"Anxiety", field:"Art Video", pos:"50% 20%",
+  {id:"anxiety", spread:true, cat:"exp", size:"h3", title:"Anxiety", field:"Art Video", pos:"50% 20%",
    img:["anxiety.jpg"], video:[{label:"The film", parts:["anxiety-1.mp4","anxiety-2.mp4"]}],
    desc:"Distorted visuals and discordant sound turn panic into an experience.",
    body:["An art video that uses distorted visuals and discordant sounds to externalise the inner experience of panic and unease.","The immersive piece translates psychological tension into a sensory environment, to provoke empathy and start conversations about mental health."],
@@ -452,11 +477,11 @@ const P = [
    desc:"A family-themed identity: flower logo, palette, poster series and mockups.",
    body:["The concept links the rotation of the planets around the sun with a person's journey through life. The sun stands for the large family and its roots; the Earth is the person moving in their orbit, building a family, and returning to those roots.","The flower logo combines a hibiscus with a family figure. The system extends into three posters (Together, Family Means Always Included, With Every Smile We Build a Better Future), stationery, a notebook, a mug and a T-shirt."],
    meta:{Skills:"Logo design, colour palette, poster design, mockups",Course:"Graphic Design Studio · GMD 211"}},
-  {id:"character", cat:"illu", size:"h3", title:"Desert Warrior", field:"Character Design & Scene Development",
-   img:["character.jpg"], pos:"50% 0%",
-   desc:"Character turnarounds, expressions and a painted digital storyboard.",
-   body:["A character design project that starts with manual sketches and a written storyboard, then develops a hooded desert warrior in digital drawing.","The sheets show the character from several angles, in action poses and through a set of facial expressions, followed by a painted digital storyboard of golden desert scenes."],
-   meta:{Skills:"Character design, expression sheets, digital painting, storyboard",Course:"Illustration and Animation · GMD 313"}},
+  {id:"character", cat:"illu", size:"h3", title:"Banana War", field:"Illustration & Character Design", cover:"bw-2.jpg",
+   img:["bw-1.jpg","bw-2.jpg","bw-3.jpg","bw-4.jpg","bw-5.jpg","bw-cast.jpg","bw-heads.jpg","bw-s1.jpg","bw-s2.jpg","bw-s3.jpg","bw-s4.jpg","bw-s5.jpg"], pos:"8% 50%",
+   desc:"Two armies, one golden tree, and nothing left to win.",
+   body:["The brown army comes to take the golden tree and the green army stands in line to stop them. While they fight, the gold drains out of it.","The project runs from pencil studies of the fruit to characters, helmets, the valley and a five-frame storyboard."],
+   meta:{Skills:"Character design, environment design, storyboard, digital painting",Course:"Illustration and Animation · GMD 313"}},
   {id:"wust", cat:"illu", size:"h3", title:"Wust El Balad", ar:"وسط البلد", field:"Illustrated Collage Poster",
    img:["wust.webp"], pos:"50% 30%",
    desc:"A comic-panel collage of a day in downtown Cairo.",
@@ -467,7 +492,7 @@ const P = [
    desc:"Booking website for a mobile car-care service.",
    body:["A website interface for Crazy Car, a service that brings car cleaning and maintenance to the customer.","The flow covers the home page, a three-step booking (choose a service, select a time, confirm and pay), trusted technicians, reviews and a page for filing a complaint."],
    meta:{Skills:"UI design, booking flow, Figma"}},
-  {id:"mission", cat:"brand", size:"w2 h3", fit:true, title:"The University Is the Root", field:"Typographic Poster",
+  {id:"mission", cat:"brand", size:"h3", fit:true, title:"The University Is the Root", field:"Typographic Poster",
    img:["mission.webp"], pos:"50% 40%",
    desc:"\"The university is the root and I am the branch that's growing.\"",
    body:["A typographic poster built around one line: the university is the root, and I am the branch that's growing.","A tree silhouette and a growing branch wrap the bold condensed type, so the image and the words carry the same message."],
@@ -476,8 +501,27 @@ const P = [
 
 const $ = s => document.querySelector(s);
 const grid = $("#grid"), filters = $("#filters"), intro = $("#catIntro");
-const visible = P.filter(p => !p.hidden);
+const visible = P.filter(p => !p.hidden && !p.spread);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Projects shown open, in order, before the card grid. from/n pick images out of P. */
+const SPREAD = [
+  {id:"beblon", bg:"#EADCCB", fg:"#37261A", ac:"#7A4A1C", parts:[{layout:"four", from:0, n:4}]},
+  {id:"drake", bg:"#0B0B45", fg:"#F4F5FF", ac:"#A9C4FF", parts:[{layout:"five", from:0, n:5}]},
+  {id:"vora", bg:"#FFC62E", fg:"#43190F", ac:"#9A0F14", parts:[
+    {title:"Bright posts", text:"Sunburst backgrounds, sticker cut-outs and price badges. One hero dish, three more options below it.", layout:"four", from:0, n:4},
+    {title:"Dark posts", text:"The same menu at night: big type behind the dish and a single price.", layout:"four", from:4, n:4},
+    {title:"Menus for the restaurant", text:"Two tall banners and a roll-up.", layout:"three", from:8, n:3, h:2824, w:1200}]},
+  {id:"posters", bg:"#17110E", fg:"#F5E6CF", ac:"#F0A53A", title:"Film posters", field:"Poster series", body:["Five posters for my own short films. Each one finds its own title lettering and light. Tap a poster to watch the film."], skills:"Poster design, Arabic title lettering, composition", films:["gedo","sada","sahaba","lahza","anxiety"]}
+];
+$("#spread").innerHTML = SPREAD.map(s => {
+  const p = P.find(x => x.id === s.id) || s;
+  const shot = (q, i, w, h, film) => `<button type="button" class="shot" data-open="${q.id}" data-img="${film ? 0 : i}"${film ? "" : ' data-posts="1"'} aria-label="${film ? "Watch" : "Open"} ${esc(q.title)}${film ? "" : ", image " + (i + 1)}"><img src="img/${q.img[i]}" width="${w}" height="${h}" alt="${esc(q.title)}${film ? " poster" : ", image " + (i + 1)}" loading="lazy">${film ? '<span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Film</span>' : ""}</button>`;
+  const art = s.films
+    ? `<div class="sp-g five">${s.films.map(id => shot(P.find(x => x.id === id), 0, 1000, 1400, true)).join("")}</div>`
+    : s.parts.map(g => (g.title ? `<div class="sp-sub"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>` : "") + `<div class="sp-g ${g.layout}">${Array.from({length:g.n}, (_, k) => shot(p, g.from + k, g.w || 1080, g.h || 1350)).join("")}</div>`).join("");
+  return `<section class="spread" id="${s.id}" style="--bg:${s.bg};--fg:${s.fg};--ac:${s.ac}"><div class="wrap"><div class="sp-head"><div><p class="sp-kind">${esc(p.field)}</p><h2>${esc(p.title)}${p.ar ? `<span class="ar" lang="ar">${p.ar}</span>` : ""}</h2></div><div class="sp-copy">${p.body.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sp-kind">${esc(s.skills || p.meta.Skills)}</p></div></div>${art}</div></section>`;
+}).join("");
 
 /* cards */
 const rankIn = {};
@@ -485,17 +529,17 @@ grid.innerHTML = visible.map(p => {
   rankIn[p.cat] = (rankIn[p.cat] || 0) + 1;
   const c = CATS.find(c => c.id === p.cat);
   return `<button class="card ${p.size||""}" data-cat="${p.cat}" data-open="${p.id}" aria-label="Open ${esc(p.title)}">
-    <img src="img/${p.img[0]}" alt="${esc(p.title)} preview" loading="lazy" style="object-position:${p.pos||"50% 50%"}${p.fit?";object-fit:contain;background:#fff":""}">
+    <img src="img/${p.cover||p.img[0]}" alt="${esc(p.title)} preview" loading="lazy" style="object-position:${p.pos||"50% 50%"}${p.fit?";object-fit:contain;background:#fff":""}">
     <span class="veil"></span>
-    <span class="rank">${c.n} · #${rankIn[p.cat]}</span>${p.video?`<span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Film</span>`:""}
+    <span class="rank">${esc(c.name)}</span>${p.video?`<span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Film</span>`:""}
     <span class="info"><span class="tag">${esc(p.field)}</span><h3>${esc(p.title)}${p.ar?` <span class="ar" style="font-size:.8em;color:var(--peach)">${p.ar}</span>`:""}</h3><span class="desc">${esc(p.desc||"")}</span></span>
   </button>`;
 }).join("");
 
 /* filters */
-const all = [{id:"all", name:"All work", note:`${visible.length} projects, plus the featured ZAVIEL`}, ...CATS];
+const all = [{id:"all", name:"All work", note:`${visible.length} projects`}, ...CATS.filter(c => visible.some(p => p.cat === c.id))];
 filters.innerHTML = all.map(c => {
-  const n = c.id === "all" ? visible.length : visible.filter(p => p.cat === c.id).length + (c.id === "brand" ? 1 : 0);
+  const n = c.id === "all" ? visible.length : visible.filter(p => p.cat === c.id).length;
   return `<button type="button" data-f="${c.id}" aria-pressed="${c.id==="all"}">${c.n?c.n+" · ":""}${esc(c.name)} <small>${n}</small></button>`;
 }).join("");
 function setFilter(id){
@@ -506,7 +550,7 @@ function setFilter(id){
     if (show) { card.classList.remove("reveal"); void card.offsetWidth; card.classList.add("reveal"); }
   });
   const c = all.find(c => c.id === id);
-  intro.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.note)}${id==="brand"?" · ZAVIEL is shown above as the featured project":""}</span>`;
+  intro.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.note)}</span>`;
 }
 filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.f); });
 setFilter("all");
@@ -592,8 +636,7 @@ function onScroll(){
   toTopBtn.classList.toggle("hide", scrollY < 600);
   let curId = "home";
   const y = scrollY + innerHeight * .35;
-  ["home","featured","portfolio","about","contact"].forEach(id => { const el = document.getElementById(id); if (el.offsetTop <= y) curId = id; });
-  if (curId === "featured") curId = "portfolio";
+  ["home","portfolio","about","contact"].forEach(id => { const el = document.getElementById(id); if (el.offsetTop <= y) curId = id; });
   links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + curId));
 }
 addEventListener("scroll", onScroll, {passive:true}); onScroll();

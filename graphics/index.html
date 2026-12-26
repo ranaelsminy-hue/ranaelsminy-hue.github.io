@@ -87,6 +87,14 @@ button{font:inherit;color:inherit}
 .g.four{grid-template-columns:repeat(4,1fr)}
 .g.two{grid-template-columns:repeat(2,1fr)}
 .g.docs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--gap)}
+.g.story{grid-template-columns:repeat(6,1fr)}
+.g.story .shot{grid-column:span 2}
+.g.story .shot:nth-child(-n+2){grid-column:span 3}
+.g.one{grid-template-columns:minmax(0,1fr)}
+.g.sketch{display:flex}
+.g.sketch .shot{flex:.75 1 0;min-width:0}
+.g.sketch .shot:nth-child(4){flex-grow:1.449}
+.g.sketch .shot:nth-child(5){flex-grow:1.282}
 .g.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .solo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
@@ -143,6 +151,9 @@ dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;heigh
   .g.five.odd .shot:first-child{grid-column:span 2}
   .g.lead{grid-template-columns:repeat(2,1fr)}
   .g.docs,.g.two{grid-template-columns:minmax(0,1fr)}
+  .g.sketch{flex-wrap:wrap}
+  .g.sketch .shot{flex:0 0 calc(33.33% - var(--gap))}
+  .g.sketch .shot:nth-child(n+4){flex:1 1 40%}
   .film{grid-template-columns:minmax(0,1fr)}
   .film video{max-width:360px;margin-inline:auto}
   .film div{order:-1}
@@ -230,6 +241,16 @@ const P = [
   skills:"Social media design, Arabic typography, campaign layout", layout:"five odd",
   img:[post("drake-1.webp","D.O.S.E Sahel ad with a villa and pool"),post("drake-2.webp","D.O.S.E Sahel ad with townhouses"),post("drake-3.webp","D.O.S.E Sahel ad with a palm tree and villa"),post("drake-4.webp","D.O.S.E Sahel ad with waterfront apartments"),post("modon.webp","Modon Ras El Hekma ad")]},
 
+ {id:"vora", title:"VORA", ar:"فورا", kind:"Fast food campaign", bg:"#FFC62E", fg:"#43190F", ac:"#9A0F14",
+  body:["Social posts and printed menus for a fast food brand. Every post opens with a short question in Egyptian Arabic, then lets the food answer it.","The same red, yellow and checkered strip run from the feed to the restaurant wall."],
+  skills:"Social media design, Arabic typography, menu and large-format print design",
+  parts:[
+   {title:"Bright posts", text:"Sunburst backgrounds, sticker cut-outs and price badges. One hero dish, three more options below it.", layout:"four", img:[
+     post("vora-1.jpg","بتحب الحرّاق؟ Chicken Fire burger post"),post("vora-2.jpg","حد قال بيتزا؟ Pastirma pizza post"),post("vora-3.jpg","تقدر تقاوم؟ Napoletana pasta post"),post("vora-4.jpg","جعان بجد؟ Chicken BBQ Rizzo post")]},
+   {title:"Dark posts", text:"The same menu at night: big type behind the dish and a single price.", layout:"four", img:[
+     post("vora-5.jpg","جعان؟ Classic burger post"),post("vora-6.jpg","آخر حتة لمين؟ Margarita pizza post"),post("vora-7.jpg","محتاج تتدلّع؟ Alfredo chicken pasta post"),post("vora-8.jpg","هتاكل ولا تتفرج؟ Crispy strips Rizzo post")]},
+   {title:"Menus for the restaurant", text:"Two tall banners and a roll-up. Tap a menu to read it.", layout:"three", img:[
+     ["vora-lunch.jpg",1200,2824,"VORA lunch menu banner"],["vora-desserts.jpg",1200,2824,"VORA feteer and desserts banner"],["vora-rollup.jpg",1200,2823,"VORA sandwich and bakit roll-up"]]}]},
  {id:"posters", title:"Film posters", kind:"Poster series", bg:"#17110E", fg:"#F5E6CF", ac:"#F0A53A",
   body:["Five posters for my own short films. Each one finds its own title lettering and light, from a clay mummy to a fisherman at sunset."],
   skills:"Poster design, Arabic title lettering, composition", layout:"five odd",
@@ -250,10 +271,16 @@ const P = [
   img:[["ohana-identity.jpg",607,832,"OHANA logo, concept and variations"],["ohana-board.jpg",604,835,"OHANA posters and mockups"]],
   more:{layout:"three", img:[["ohana-p1.jpg",593,831,"Poster: Family means always included"],["ohana-p2.jpg",599,835,"Poster: Together"],["ohana-p3.jpg",594,831,"Poster: With every smile we build a better future"]]}},
 
- {id:"character", title:"Desert Warrior", kind:"Character design", bg:"#F3DFBB", fg:"#2A2018", ac:"#6A4A12", solo:true, flip:true,
-  body:["Two rival banana warriors, taken from pencil studies to finished characters and the world they fight over.","The sheet covers turnarounds, action poses, facial expressions, environments and a painted storyboard."],
-  skills:"Character design, expression sheets, environment design, storyboard", img:[["character.jpg",1200,2400,"Character design sheet with poses, expressions, environments and storyboard"]]},
-
+ {id:"character", title:"Banana War", kind:"Illustration and character design", bg:"#24150B", fg:"#F6E6C1", ac:"#F0BD2C",
+  body:["Two armies, one golden tree, and nothing left to win.","The brown army comes to take the tree and the green army stands in line to stop them. While they fight, the gold drains out of it."],
+  skills:"Character design, environment design, storyboard, digital painting",
+  parts:[
+   {title:"Storyboard", text:"Five frames: the golden tree, the green line, the charge, blades lock, and the gold is gone.", layout:"story", img:[
+     ["bw-4.jpg",1600,1116,"Blades lock: a green and a brown warrior cross swords"],["bw-2.jpg",1600,1116,"The green line, soldiers with spears"],["bw-1.jpg",1600,1116,"The golden tree in the valley"],["bw-3.jpg",1600,1116,"The charge, two armies running at each other"],["bw-5.jpg",1600,1116,"The tree with the gold drained out"]]},
+   {title:"The two armies", text:"The green soldiers are unripe, stiff and disciplined. The brown swordsman is overripe, fast and reckless.", layout:"one", img:[
+     ["bw-cast.jpg",1760,570,"Green spearman, brown swordsman and two green swordsmen"],["bw-heads.jpg",1200,550,"Helmet studies of the green army and hat studies of the brown army"]]},
+   {title:"Pencil studies", text:"It starts from the fruit. The peel becomes hats and capes, and the stem becomes a helmet.", layout:"sketch", img:[
+     ["bw-s1.jpg",800,1068,"Pencil study of the fruit"],["bw-s2.jpg",800,1066,"Pencil study of helmets and hats"],["bw-s3.jpg",800,1067,"Pencil study of the first warriors"],["bw-s4.jpg",800,552,"Pencil study of the tree"],["bw-s5.jpg",800,624,"Pencil study of the duel"]]}]},
  {id:"wust", title:"Wust El Balad", ar:"وسط البلد", kind:"Illustrated collage poster", bg:"#8B2A2A", fg:"#FFF0D9", ac:"#FFD0A0", solo:true,
   body:["A day in downtown Cairo told in comic panels: staircases, cafés, a gallery wall and the Cairo Tower around an illustrated self-portrait.","Hand-drawn white lines loop through the panels and tie the day together."],
   skills:"Illustration, photo collage, layout", img:[["wust.webp",994,1419,"Comic-panel collage poster of downtown Cairo"]]},

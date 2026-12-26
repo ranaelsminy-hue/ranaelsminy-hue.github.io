@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Rana Khaled: Graphic Designer, Illustrator and Digital Media Designer. Turning Imagination Into Visual Stories."><style>body{margin:0}img,video{max-width:100%;height:auto}[hidden]{display:none!important}</style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Rana Khaled, Graphic Designer. Illustrator, Photoshop, Figma, After Effects, Premiere Pro."><style>body{margin:0}img,video{max-width:100%;height:auto}[hidden]{display:none!important}</style>
 <title>Rana Khaled Universe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,7 +111,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .filters button[aria-pressed="true"]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
 .cat-intro{display:flex;gap:14px;align-items:baseline;margin:0 0 20px;min-height:1.6em;color:var(--muted)}
 .cat-intro b{font-family:var(--display);font-weight:400;color:var(--cream);font-size:1.3rem}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px}
 .card{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);grid-row:span 2;opacity:1;transform:none;transition:opacity .4s,transform .4s}
 .card.w2{grid-column:span 2}
 .card.h3{grid-row:span 3}
@@ -207,6 +207,18 @@ dialog::backdrop{background:rgba(8,11,26,.82);backdrop-filter:blur(4px)}
 @keyframes rise{from{transform:translateY(14px);opacity:.001}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* phone + laptop refinements */
+.grid,.card,.card.h3,.card.h4{grid-auto-rows:auto;grid-row:auto}
+.card{aspect-ratio:5/7;width:100%}
+.card.w2{aspect-ratio:1.468}
+.card .veil{background:linear-gradient(0deg,rgba(16,23,47,.97) 0%,rgba(16,23,47,.8) 22%,transparent 48%)}
+@media (max-width:560px){.card.w2{aspect-ratio:4/3}}
+.skillset{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.skillset li{background:var(--navy);border:1px solid rgba(255,240,217,.45);border-radius:999px;padding:6px 14px;font-weight:500;font-size:.95rem}
+.feat-media.posts{grid-template-columns:repeat(3,1fr);gap:12px}
+.feat-media.posts img{aspect-ratio:4/5;height:auto;object-fit:cover}
+.feat-media.posts .big{grid-column:span 2;grid-row:span 2}
+.feat-media.posts .big img{aspect-ratio:4/5}
+@media (min-width:821px){.dlg-media.two{grid-template-columns:1fr 1fr}.dlg-media.two .film{grid-column:1/-1}}
 html:has(dialog[open]){overflow:hidden}
 section{scroll-margin-top:48px}
 img[src$="mission.webp"]{background:#fff}
@@ -241,8 +253,8 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
       <div class="inner reveal">
         <span class="hand">hello, universe</span>
         <h1>Rana <span>Khaled</span></h1>
-        <div class="roles">Graphic Designer<i>✦</i>Illustrator<i>✦</i>Digital Media Designer</div>
-        <p class="tagline" style="margin:0">Turning Imagination Into Visual Stories.</p>
+        <p class="tagline" style="margin:0">Graphic Designer</p>
+        <ul class="skillset" aria-label="Skills"><li>Illustrator</li><li>Photoshop</li><li>Figma</li><li>After Effects</li><li>Premiere Pro</li></ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn" href="#featured">Explore My Portfolio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
           <a class="btn ghost" href="#contact">Say hello</a>
@@ -256,38 +268,30 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
       <div class="sec-head">
         <div>
           <div class="eyebrow">Featured project</div>
-          <h2>The strongest story first</h2>
+          <h2>One idea in every bottle</h2>
         </div>
-        <p>Rissala carries a single idea from a bird sketch to a logo, a colour system, a script, a storyboard and a finished animation.</p>
+        <p>A social media campaign that gives each ZAVIEL perfume its own picture, with very few words.</p>
       </div>
       <div class="feat">
-        <div class="feat-media">
-          <button class="big" data-open="rissala" data-img="0" aria-label="Open Rissala branding board"><img src="img/rissala-brand.jpg" alt="Rissala brand board: dove logo, concept, colour palette and logo variations" loading="lazy"></button>
-          <button class="sm" data-open="rissala" data-img="1" aria-label="Open Rissala storyboard and final shots"><img src="img/rissala-story.jpg" alt="Rissala script, pencil storyboard and final animated shots" loading="lazy" style="object-position:50% 88%"></button>
-          <button class="sm" data-open="rissala" data-img="1" aria-label="Open Rissala storyboard"><img src="img/rissala-story.jpg" alt="Rissala pencil storyboard frames" loading="lazy" style="object-position:50% 52%"></button>
+        <div class="feat-media posts">
+          <button class="big" data-open="zaviel" data-img="0" aria-label="Open the ZAVIEL campaign"><img src="img/ice-1.jpg" alt="ZAVIEL ice man bottle in front of a diagonal amber beam" width="1080" height="1350" loading="lazy"></button>
+          <button data-open="zaviel" data-img="3" aria-label="Open the ice man splash post"><img src="img/ice-4.jpg" alt="ice man bottle in a splash of water and ice" width="1080" height="1350" loading="lazy"></button>
+          <button data-open="zaviel" data-img="1" aria-label="Open the frozen bottle post"><img src="img/ice-2.jpg" alt="ice man bottle behind frosted ice" width="1080" height="1350" loading="lazy"></button>
+          <button data-open="zaviel" data-img="8" aria-label="Open the black aura post"><img src="img/zav-2.jpg" alt="black aura bottle outlined by glowing light" width="1080" height="1350" loading="lazy"></button>
+          <button data-open="zaviel" data-img="12" aria-label="Open the mawj post"><img src="img/zav-6.jpg" alt="Mawj bottle and name half under water" width="1080" height="1350" loading="lazy"></button>
+          <button data-open="zaviel" data-img="14" aria-label="Open the vibe post"><img src="img/zav-8.jpg" alt="vibe, with the bottle standing in for the letter i" width="1080" height="1350" loading="lazy"></button>
         </div>
         <div class="feat-copy">
-          <h3>Rissala <span class="ar">رسالة · A New Smart City</span></h3>
-          <p>Rissala is a climate-adaptive smart city powered by AI. It integrates environmental intelligence, sustainable infrastructure, and cultural symbolism inspired by the desert dove.</p>
+          <h3>ZAVIEL <span class="ar">&#1586;&#1575;&#1601;&#1610;&#1575;&#1604;</span></h3>
+          <p>Seventeen posts in two series: a launch for the ice man scent, built on ice, water and one warm beam of light, and ten posts for the rest of the collection.</p>
+          <p>Each name becomes the picture: a glow for black aura, a waterline for Mawj, and the bottle itself as the letter i in vibe.</p>
           <dl class="meta">
-            <dt>Field</dt><dd>Branding &amp; Motion Graphics</dd>
-            <dt>Skills</dt><dd>Logo &amp; visual identity, colour system, script writing, storyboarding, 2D illustration, motion graphics</dd>
-            <dt>Course</dt><dd>Media Design Studio (1) · GMD 311</dd>
-            <dt>Palette</dt><dd class="swatches" aria-label="Rissala colour palette"><span style="background:#8C5039"></span><span style="background:#E8D5B5"></span><span style="background:#1B2A40"></span><span style="background:#14998A"></span><span style="background:#8E9E88"></span><span style="background:#F69E3B"></span></dd>
+            <dt>Field</dt><dd>Social media campaign</dd>
+            <dt>Skills</dt><dd>Art direction, social media design, Arabic and Latin typography</dd>
           </dl>
-          <div>
-            <div class="sub" style="margin-bottom:10px">The 51-second film</div>
-            <ol class="timeline">
-              <li><b>00:00</b>The city, then a young man alone in a dark room</li>
-              <li><b>00:11</b>Rejection messages trap him in place</li>
-              <li><b>00:17</b>A notification of hope breaks the silence</li>
-              <li><b>00:31</b>A car crosses the desert road at sunset</li>
-              <li><b>00:40</b>The smart city rises from the mountains, and the logo appears</li>
-            </ol>
-          </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn" data-open="rissala">▶ Watch the film</button>
-            <button class="btn ghost" data-open="rissala" data-img="0">View Project</button>
+            <button class="btn" data-open="zaviel">&#9654; Watch the ad</button>
+            <button class="btn ghost" data-open="zaviel" data-img="0" data-posts="1">See all 17 posts</button>
           </div>
         </div>
       </div>
@@ -301,7 +305,7 @@ footer .wrap{padding-right:calc(var(--gut-r) + 64px)}
           <div class="eyebrow">Portfolio</div>
           <h2>Every project has its own orbit</h2>
         </div>
-        <p>Ranked within each field, strongest first. Tap a card to open the full project.</p>
+        <p>Tap a card to open the full project.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects by field" id="filters"></div>
       <p class="cat-intro" id="catIntro" aria-live="polite"></p>
@@ -389,85 +393,85 @@ const CATS = [
 
 /* Ranked strongest → weakest inside each category. */
 const P = [
-  {id:"rissala", cat:"motion", hidden:true, title:"Rissala", ar:"رسالة", field:"Branding & Motion Graphics",
-   img:["rissala-brand.jpg","rissala-story.jpg"],
-   video:[{label:"The film", parts:["rissala-film.mp4"]},{label:"Logo animation", parts:["rissala-logo.mp4"]}],
-   body:["Rissala is a climate-adaptive smart city powered by AI. It integrates environmental intelligence, sustainable infrastructure, and cultural symbolism inspired by the desert dove.","The dove logo grows circuit lines from its wing, joining nature and technology. The identity runs through six colours drawn from the desert, and the project ends in a 51-second animated film that follows a young man from rejection to a new beginning in the city."],
-   meta:{Skills:"Logo, colour system, script, storyboard, 2D illustration, motion graphics",Course:"Media Design Studio (1) · GMD 311"}},
-
-  {id:"heritage", cat:"brand", size:"w2 h4", title:"Egyptian Heritage Infographic", field:"Information Design & Illustration",
-   img:["heritage.jpg"], pos:"50% 30%",
-   desc:"An isometric illustrated map linking three landmarks of Egyptian heritage.",
-   body:["An illustrated isometric infographic connecting three historic landmarks: Qaitbay Citadel in Alexandria (1477), Beit El-Suhaymi (1648) and the Gayer Anderson house (1713) in Cairo.","Each landmark gets its date, location, purpose and architectural features, framed with an Islamic geometric pattern."],
-   meta:{Skills:"Isometric illustration, information design, layout"}},
-  {id:"ohana", cat:"brand", size:"w2 h3", title:"OHANA", field:"Brand Identity",
-   img:["ohana-identity.jpg","ohana-board.jpg","ohana-p1.jpg","ohana-p2.jpg","ohana-p3.jpg"], pos:"50% 28%",
-   desc:"A family-themed identity: flower logo, palette, poster series and mockups.",
-   body:["The concept links the rotation of the planets around the sun with a person's journey through life. The sun stands for the large family and its roots; the Earth is the person moving in their orbit, building a family, and returning to those roots.","The flower logo combines a hibiscus with a family figure. The system extends into three posters (Together, Family Means Always Included, With Every Smile We Build a Better Future), stationery, a notebook, a mug and a T-shirt."],
-   meta:{Skills:"Logo design, colour palette, poster design, mockups",Course:"Graphic Design Studio · GMD 211"}},
-  {id:"beblon", cat:"brand", size:"h3", title:"Beblon Wardrobes", ar:"خزائن بيبلون", field:"Social Media Campaign",
+  {id:"zaviel", cat:"brand", hidden:true, two:true, title:"ZAVIEL", ar:"&#1586;&#1575;&#1601;&#1610;&#1575;&#1604;", field:"Social Media Campaign",
+   img:["ice-1.jpg","ice-2.jpg","ice-3.jpg","ice-4.jpg","ice-5.jpg","ice-6.jpg","ice-7.jpg","zav-1.jpg","zav-2.jpg","zav-3.jpg","zav-4.jpg","zav-5.jpg","zav-6.jpg","zav-7.jpg","zav-8.jpg","zav-9.jpg","zav-10.jpg"], poster:"ad-poster.jpg",
+   video:[{label:"The ad", parts:["zaviel-ad.mp4"]}],
+   body:["Seventeen posts for ZAVIEL perfumes, in two series: a launch for the ice man scent, and ten posts for the rest of the collection.","Every post carries a single idea and very few words, so the bottle and the name are read in one glance."],
+   meta:{Skills:"Art direction, social media design, Arabic and Latin typography"}},
+  {id:"beblon", two:true, cat:"brand", size:"h3", title:"Beblon Wardrobes", ar:"خزائن بيبلون", field:"Social Media Campaign",
    img:["beblon-1.jpg","beblon-2.jpg","beblon-3.jpg","beblon-4.jpg"],
    desc:"Arabic social campaign for a Saudi wardrobe brand.",
    body:["A series of Arabic social media posts for Beblon wardrobes in Al Mubarraz, Saudi Arabia, including a Ramadan 40% offer.","Warm wood tones, a gold rule under each headline and short Gulf-dialect lines such as \"كل شيء له مكان\" (everything has its place) keep the feed calm and premium."],
    meta:{Type:"Work placement project",Skills:"Social media design, Arabic typography, art direction"}},
-  {id:"drake", cat:"brand", size:"h3", title:"Drake Estate", field:"Real Estate Social Campaign",
+  {id:"drake", two:true, cat:"brand", size:"h3", title:"Drake Estate", field:"Real Estate Social Campaign",
    img:["drake-1.webp","drake-2.webp","drake-3.webp","drake-4.webp","modon.webp"],
    desc:"Arabic social ads for D.O.S.E Sahel and Modon Ras El Hekma.",
    body:["Social media ads for Drake Estate promoting two coastal developments: D.O.S.E of Happiness at Sahel and Modon Ras El Hekma.","A consistent navy band carries the offer (launch prices, down payment, instalment years) across every render, so the series reads as one campaign."],
    meta:{Type:"Work placement project",Skills:"Social media design, Arabic typography, campaign layout"}},
-  {id:"mission", cat:"brand", size:"h3", title:"The University Is the Root", field:"Typographic Poster",
-   img:["mission.webp"], pos:"50% 40%",
-   desc:"\"The university is the root and I am the branch that's growing.\"",
-   body:["A typographic poster built around one line: the university is the root, and I am the branch that's growing.","A tree silhouette and a growing branch wrap the bold condensed type, so the image and the words carry the same message."],
-   meta:{Skills:"Typography, poster design"}},
-
-  {id:"car", cat:"ui", size:"w2 h3", title:"Crazy Car", field:"Website UI",
-   img:["car-1.jpg","car-2.jpg"], pos:"50% 0%",
-   desc:"Booking website for a mobile car-care service.",
-   body:["A website interface for Crazy Car, a service that brings car cleaning and maintenance to the customer.","The flow covers the home page, a three-step booking (choose a service, select a time, confirm and pay), trusted technicians, reviews and a page for filing a complaint."],
-   meta:{Skills:"UI design, booking flow, Figma"}},
-
-  {id:"character", cat:"illu", size:"w2 h4", title:"Desert Warrior", field:"Character Design & Scene Development",
-   img:["character.jpg"], pos:"50% 22%",
-   desc:"Character turnarounds, expressions and a painted digital storyboard.",
-   body:["A character design project that starts with manual sketches and a written storyboard, then develops a hooded desert warrior in digital drawing.","The sheets show the character from several angles, in action poses and through a set of facial expressions, followed by a painted digital storyboard of golden desert scenes."],
-   meta:{Skills:"Character design, expression sheets, digital painting, storyboard",Course:"Illustration and Animation · GMD 313"}},
-  {id:"wust", cat:"illu", size:"h4", title:"Wust El Balad", ar:"وسط البلد", field:"Illustrated Collage Poster",
-   img:["wust.webp"], pos:"50% 30%",
-   desc:"A comic-panel collage of a day in downtown Cairo.",
-   body:["A comic-style poster about downtown Cairo. Photographs of staircases, cafés, a gallery wall and the Cairo Tower sit in angled panels around an illustrated self-portrait.","Hand-drawn white lines loop through the panels and tie the day together, with a retro TV sign pointing the way in."],
-   meta:{Skills:"Illustration, photo collage, editorial layout"}},
-
-  {id:"gedo", cat:"motion", size:"h4", title:"Gedo Sahi!", ar:"جدو صحى!", field:"Clay Stop Motion",
+  {id:"gedo", cat:"motion", size:"h3", title:"Gedo Sahi!", ar:"جدو صحى!", field:"Clay Stop Motion",
    img:["gedo.jpg"], video:[{label:"The film", parts:["gedo.mp4"]}],
    desc:"When the museum worker enters, the mummy awakens.",
    body:["A short comedy made in claymation, created as an exercise in the principles of animation."],
    logline:"When the museum worker enters, the mummy awakens and an adventure begins between them.",
    meta:{Skills:"Clay modelling, stop-motion animation, set lighting",Course:"Media Design Studio 2"}},
-  {id:"sahaba", cat:"motion", size:"h4", title:"Sahaba", ar:"سحابة", field:"2D Animation + Live Action",
+  {id:"sada", cat:"exp", size:"h3", title:"Sea Echo", ar:"صدى البحر", field:"Participatory Documentary", pos:"50% 55%",
+   img:["sada.jpg"], video:[{label:"The documentary", parts:["sada-1.mp4","sada-2.mp4","sada-3.mp4","sada-4.mp4","sada-5.mp4"], ig:"https://www.instagram.com/reel/Dc0mlw5txN_/"}],
+   desc:"A Bahari fisherman's lifelong love for the sea.",
+   body:["Participatory documentary is an approach where the subjects co-create and share control over their own stories, replacing traditional interviews with authentic community voices."],
+   logline:"Sea Echo follows the daily adventures of a Bahari fisherman as he braves the open waters, driven by his deep, lifelong love for the sea.",
+   meta:{Skills:"Documentary filmmaking, cinematography, editing",Course:"Media Design Studio 2"}},
+  {id:"sahaba", cat:"motion", size:"h3", title:"Sahaba", ar:"سحابة", field:"2D Animation + Live Action",
    img:["sahaba.jpg"], video:[{label:"The film", parts:["sahaba-1.mp4","sahaba-2.mp4"]}],
    desc:"A hand-drawn cloud steps into real footage.",
    body:["A creative project that blends real-world footage with hand-drawn 2D animation in the same space. The animated cloud breaks the laws of physics while staying grounded in a live-action world."],
    logline:"A frustrated person who doesn't want to face life waits for the happy cloud to appear and help them step into the light.",
    meta:{Skills:"2D animation, compositing, filming",Course:"Media Design Studio 2"}},
-  {id:"lahza", cat:"motion", size:"h4", title:"A Moment from the Past", ar:"لحظة من الماضي", field:"Pixilation",
+  {id:"lahza", cat:"motion", size:"h3", title:"A Moment from the Past", ar:"لحظة من الماضي", field:"Pixilation",
    img:["lahza.jpg"], video:[{label:"The film", parts:["lahza.mp4"]}],
    desc:"A childhood doll brings back the energy to keep going.",
    body:["Pixilation is a stop-motion technique where live actors are shot frame by frame as if they were puppets, moving slightly between each photo."],
    logline:"A grown girl, burdened with the world's responsibilities, runs out of energy until her doll appears and brings back childhood memories that fill her with happiness.",
    meta:{Skills:"Pixilation, stop motion, directing",Course:"Media Design Studio 2"}},
-
-  {id:"anxiety", cat:"exp", size:"w2 h3", title:"Anxiety", field:"Art Video", pos:"50% 20%",
+  {id:"anxiety", cat:"exp", size:"h3", title:"Anxiety", field:"Art Video", pos:"50% 20%",
    img:["anxiety.jpg"], video:[{label:"The film", parts:["anxiety-1.mp4","anxiety-2.mp4"]}],
    desc:"Distorted visuals and discordant sound turn panic into an experience.",
    body:["An art video that uses distorted visuals and discordant sounds to externalise the inner experience of panic and unease.","The immersive piece translates psychological tension into a sensory environment, to provoke empathy and start conversations about mental health."],
    meta:{Skills:"Experimental video, sound design, editing",Course:"Media Design Studio 2"}},
-  {id:"sada", cat:"exp", size:"w2 h3", title:"Sea Echo", ar:"صدى البحر", field:"Participatory Documentary", pos:"50% 55%",
-   img:["sada.jpg"], video:[{label:"The documentary", parts:["sada-1.mp4","sada-2.mp4","sada-3.mp4","sada-4.mp4","sada-5.mp4"], ig:"https://www.instagram.com/reel/Dc0mlw5txN_/"}],
-   desc:"A Bahari fisherman's lifelong love for the sea.",
-   body:["Participatory documentary is an approach where the subjects co-create and share control over their own stories, replacing traditional interviews with authentic community voices."],
-   logline:"Sea Echo follows the daily adventures of a Bahari fisherman as he braves the open waters, driven by his deep, lifelong love for the sea.",
-   meta:{Skills:"Documentary filmmaking, cinematography, editing",Course:"Media Design Studio 2"}}
+  {id:"rissala", cat:"motion", size:"h3", pos:"50% 12%", desc:"A smart city identity that grows into an animated film.", title:"Rissala", ar:"رسالة", field:"Branding & Motion Graphics",
+   img:["rissala-brand.jpg","rissala-story.jpg"],
+   video:[{label:"The film", parts:["rissala-film.mp4"]},{label:"Logo animation", parts:["rissala-logo.mp4"]}],
+   body:["Rissala is a climate-adaptive smart city powered by AI. It integrates environmental intelligence, sustainable infrastructure, and cultural symbolism inspired by the desert dove.","The dove logo grows circuit lines from its wing, joining nature and technology. The identity runs through six colours drawn from the desert, and the project ends in a 51-second animated film that follows a young man from rejection to a new beginning in the city."],
+   meta:{Skills:"Logo, colour system, script, storyboard, 2D illustration, motion graphics",Course:"Media Design Studio (1) · GMD 311"}},
+  {id:"heritage", cat:"brand", size:"h3", title:"Egyptian Heritage Infographic", field:"Information Design & Illustration",
+   img:["heritage.jpg"], pos:"50% 30%",
+   desc:"An isometric illustrated map linking three landmarks of Egyptian heritage.",
+   body:["An illustrated isometric infographic connecting three historic landmarks: Qaitbay Citadel in Alexandria (1477), Beit El-Suhaymi (1648) and the Gayer Anderson house (1713) in Cairo.","Each landmark gets its date, location, purpose and architectural features, framed with an Islamic geometric pattern."],
+   meta:{Skills:"Isometric illustration, information design, layout"}},
+  {id:"ohana", cat:"brand", size:"h3", title:"OHANA", field:"Brand Identity",
+   img:["ohana-identity.jpg","ohana-board.jpg","ohana-p1.jpg","ohana-p2.jpg","ohana-p3.jpg"], pos:"50% 28%",
+   desc:"A family-themed identity: flower logo, palette, poster series and mockups.",
+   body:["The concept links the rotation of the planets around the sun with a person's journey through life. The sun stands for the large family and its roots; the Earth is the person moving in their orbit, building a family, and returning to those roots.","The flower logo combines a hibiscus with a family figure. The system extends into three posters (Together, Family Means Always Included, With Every Smile We Build a Better Future), stationery, a notebook, a mug and a T-shirt."],
+   meta:{Skills:"Logo design, colour palette, poster design, mockups",Course:"Graphic Design Studio · GMD 211"}},
+  {id:"character", cat:"illu", size:"h3", title:"Desert Warrior", field:"Character Design & Scene Development",
+   img:["character.jpg"], pos:"50% 0%",
+   desc:"Character turnarounds, expressions and a painted digital storyboard.",
+   body:["A character design project that starts with manual sketches and a written storyboard, then develops a hooded desert warrior in digital drawing.","The sheets show the character from several angles, in action poses and through a set of facial expressions, followed by a painted digital storyboard of golden desert scenes."],
+   meta:{Skills:"Character design, expression sheets, digital painting, storyboard",Course:"Illustration and Animation · GMD 313"}},
+  {id:"wust", cat:"illu", size:"h3", title:"Wust El Balad", ar:"وسط البلد", field:"Illustrated Collage Poster",
+   img:["wust.webp"], pos:"50% 30%",
+   desc:"A comic-panel collage of a day in downtown Cairo.",
+   body:["A comic-style poster about downtown Cairo. Photographs of staircases, cafés, a gallery wall and the Cairo Tower sit in angled panels around an illustrated self-portrait.","Hand-drawn white lines loop through the panels and tie the day together, with a retro TV sign pointing the way in."],
+   meta:{Skills:"Illustration, photo collage, editorial layout"}},
+  {id:"car", cat:"ui", size:"w2 h3", title:"Crazy Car", field:"Website UI",
+   img:["car-1.jpg","car-2.jpg"], pos:"50% 0%",
+   desc:"Booking website for a mobile car-care service.",
+   body:["A website interface for Crazy Car, a service that brings car cleaning and maintenance to the customer.","The flow covers the home page, a three-step booking (choose a service, select a time, confirm and pay), trusted technicians, reviews and a page for filing a complaint."],
+   meta:{Skills:"UI design, booking flow, Figma"}},
+  {id:"mission", cat:"brand", size:"w2 h3", fit:true, title:"The University Is the Root", field:"Typographic Poster",
+   img:["mission.webp"], pos:"50% 40%",
+   desc:"\"The university is the root and I am the branch that's growing.\"",
+   body:["A typographic poster built around one line: the university is the root, and I am the branch that's growing.","A tree silhouette and a growing branch wrap the bold condensed type, so the image and the words carry the same message."],
+   meta:{Skills:"Typography, poster design"}}
 ];
 
 const $ = s => document.querySelector(s);
@@ -481,7 +485,7 @@ grid.innerHTML = visible.map(p => {
   rankIn[p.cat] = (rankIn[p.cat] || 0) + 1;
   const c = CATS.find(c => c.id === p.cat);
   return `<button class="card ${p.size||""}" data-cat="${p.cat}" data-open="${p.id}" aria-label="Open ${esc(p.title)}">
-    <img src="img/${p.img[0]}" alt="${esc(p.title)} preview" loading="lazy" style="object-position:${p.pos||"50% 50%"}">
+    <img src="img/${p.img[0]}" alt="${esc(p.title)} preview" loading="lazy" style="object-position:${p.pos||"50% 50%"}${p.fit?";object-fit:contain;background:#fff":""}">
     <span class="veil"></span>
     <span class="rank">${c.n} · #${rankIn[p.cat]}</span>${p.video?`<span class="play"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Film</span>`:""}
     <span class="info"><span class="tag">${esc(p.field)}</span><h3>${esc(p.title)}${p.ar?` <span class="ar" style="font-size:.8em;color:var(--peach)">${p.ar}</span>`:""}</h3><span class="desc">${esc(p.desc||"")}</span></span>
@@ -489,9 +493,9 @@ grid.innerHTML = visible.map(p => {
 }).join("");
 
 /* filters */
-const all = [{id:"all", name:"All work", note:`${visible.length} projects, plus the featured Rissala`}, ...CATS];
+const all = [{id:"all", name:"All work", note:`${visible.length} projects, plus the featured ZAVIEL`}, ...CATS];
 filters.innerHTML = all.map(c => {
-  const n = c.id === "all" ? visible.length : visible.filter(p => p.cat === c.id).length + (c.id === "motion" ? 1 : 0);
+  const n = c.id === "all" ? visible.length : visible.filter(p => p.cat === c.id).length + (c.id === "brand" ? 1 : 0);
   return `<button type="button" data-f="${c.id}" aria-pressed="${c.id==="all"}">${c.n?c.n+" · ":""}${esc(c.name)} <small>${n}</small></button>`;
 }).join("");
 function setFilter(id){
@@ -502,26 +506,26 @@ function setFilter(id){
     if (show) { card.classList.remove("reveal"); void card.offsetWidth; card.classList.add("reveal"); }
   });
   const c = all.find(c => c.id === id);
-  intro.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.note)}${id==="motion"?" · Rissala is shown above as the featured project":""}</span>`;
+  intro.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.note)}${id==="brand"?" · ZAVIEL is shown above as the featured project":""}</span>`;
 }
 filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.f); });
 setFilter("all");
 
 /* dialog */
 const dlg = $("#dlg"); let order = P.map(p => p.id), cur = 0;
-function openP(id, imgIdx){
+function openP(id, imgIdx, toPosts){
   const p = P.find(x => x.id === id); if (!p) return; cur = order.indexOf(id);
   $("#dlgField").textContent = p.field;
   $("#dlgTitle").innerHTML = esc(p.title) + (p.ar ? `<span class="ar">${p.ar}</span>` : "");
   $("#dlgBody").innerHTML = (p.body||[]).map(t => `<p>${esc(t)}</p>`).join("") + (p.logline ? `<p class="logline">${esc(p.logline)}</p>` : "");
   $("#dlgMeta").innerHTML = Object.entries(p.meta||{}).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   const m = $("#dlgMedia");
-  m.innerHTML = "";
-  (p.video||[]).forEach(v => m.appendChild(filmPlayer(v, "img/" + p.img[0])));
+  m.innerHTML = ""; m.classList.toggle("two", !!p.two);
+  (p.video||[]).forEach(v => m.appendChild(filmPlayer(v, "img/" + (p.poster || p.img[0]))));
   p.img.forEach((src,i) => { const im = new Image(); im.src = "img/" + src; im.alt = `${p.title}, image ${i+1} of ${p.img.length}`; im.dataset.idx = i; m.appendChild(im); });
   if (!dlg.open) { try { dlg.showModal(); } catch(e) { dlg.setAttribute("open",""); } }
   m.scrollTop = 0; dlg.querySelector(".dlg").scrollTop = 0; dlg.querySelector(".dlg-copy").scrollTop = 0;
-  if (imgIdx) { const t = m.querySelector(`img[data-idx="${imgIdx}"]`); if (t) t.onload = () => t.scrollIntoView({block:"start"}); }
+  if (imgIdx || toPosts) { const t = m.querySelector(`img[data-idx="${imgIdx||0}"]`); if (t) Promise.all([...m.querySelectorAll("img")].slice(0, (imgIdx||0) + 1).map(x => x.decode().catch(() => {}))).then(() => { if (t.isConnected) t.scrollIntoView({block:"start"}); }); }
 }
 /* One player per film; multi-part films play their parts back to back. */
 function filmPlayer(v, poster){
@@ -546,7 +550,7 @@ function filmPlayer(v, poster){
 dlg.addEventListener("close", () => { $("#dlgMedia").querySelectorAll("video").forEach(v => v.pause()); });
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-open]");
-  if (t) openP(t.dataset.open, +(t.dataset.img||0));
+  if (t) openP(t.dataset.open, +(t.dataset.img||0), !!t.dataset.posts);
 });
 $("#dlgClose").onclick = () => dlg.close();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
